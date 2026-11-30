@@ -480,7 +480,7 @@ rule Elise : hardened
 		$a
 }
 
-rule EclipseSunCloudRAT : hardened
+rule EclipseSunCloudRAT : refined hardened
 {
 	meta:
 		author = "AlienVault Labs"
@@ -495,7 +495,7 @@ rule EclipseSunCloudRAT : hardened
 		$f = {((2f 75 63 5f 73 65 72 76 65 72 2f 64 61 74 61 2f 66 6f 72 75 6d 2e 61 73 70) | (2f 00 75 00 63 00 5f 00 73 00 65 00 72 00 76 00 65 00 72 00 2f 00 64 00 61 00 74 00 61 00 2f 00 66 00 6f 00 72 00 75 00 6d 00 2e 00 61 00 73 00 70 00))}
 
 	condition:
-		any of them
+		uint16( 0 ) == 0x5A4D and any of them
 }
 
 rule MoonProject : hardened
